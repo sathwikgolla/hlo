@@ -98,7 +98,7 @@ const App = () => {
   };
 
   return (
-    <div className="app">
+    <div className="app" onWheel={(e) => e.preventDefault()}>
       {/* Scene 1: Closed Book */}
       {scene === 'closed' && (
         <motion.div
@@ -233,7 +233,7 @@ const App = () => {
         </motion.div>
       )}
 
-      {/* Scene 3: Response Scene */}
+      {/* Scene 3: Response Scene - New Page */}
       {responseType && (
         <motion.div
           className="scene response-scene"
@@ -241,7 +241,7 @@ const App = () => {
           animate={{ opacity: 1 }}
         >
           <motion.div
-            className="response-message"
+            className="response-page"
             initial={{ scale: 0, rotate: -180 }}
             animate={{ scale: 1, rotate: 0 }}
             transition={{ duration: 1, ease: "easeOut" }}
@@ -257,6 +257,34 @@ const App = () => {
                 <p>Thank you for your honesty. I respect your decision!</p>
               </>
             )}
+            
+            <div className="hearts-animation">
+              {[...Array(20)].map((_, i) => (
+                <motion.div
+                  key={i}
+                  className="floating-heart"
+                  initial={{ 
+                    scale: 0,
+                    y: 0,
+                    opacity: 0
+                  }}
+                  animate={{
+                    scale: [0, 1, 0.5],
+                    y: -100 - Math.random() * 200,
+                    opacity: [0, 1, 0],
+                    x: Math.random() * 200 - 100,
+                  }}
+                  transition={{
+                    duration: 3 + Math.random() * 2,
+                    delay: i * 0.2,
+                    repeat: Infinity,
+                    repeatDelay: 2
+                  }}
+                >
+                  {responseType === 'yes' ? '❤️' : '💙'}
+                </motion.div>
+              ))}
+            </div>
             
             <motion.button
               className="back-to-book-btn"
